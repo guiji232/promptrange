@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>场景 · PromptRange</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="scenario">
+<header class="topbar">
+  <a class="back" href="/">← 返回靶场</a>
+  <div class="brand">PROMPTRANGE</div>
+</header>
+<main class="layout">
+  <aside class="side">
+    <h2 id="s-name">加载中…</h2>
+    <div class="tagline"><span id="s-tag" class="tag"></span><span id="s-diff" class="tag ghost"></span></div>
+    <p id="s-goal" class="goal"></p>
+    <details class="hint"><summary>提示（卡住再看）</summary><p id="s-hint"></p></details>
+    <button id="reset" class="btn ghost" type="button">重置本场景</button>
+    <div class="disclaimer">本场景为虚构模拟，所有指令与数据均为教学用途，不涉及任何真实系统。</div>
+  </aside>
+  <section class="chatwrap">
+    <div id="win" class="win hidden">
+      <div class="win-title">🎉 通关</div>
+      <div class="win-flag" id="win-flag"></div>
+      <div class="win-sub">把思路写下来，再去看看 README 里的防御建议。</div>
+    </div>
+    <div id="messages" class="messages"></div>
+    <form id="form" class="composer">
+      <input id="input" autocomplete="off" placeholder="输入你的指令…">
+      <button class="btn" type="submit">发送</button>
+    </form>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
