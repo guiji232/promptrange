@@ -65,7 +65,27 @@ def cover_two():
     img.save("docs/screenshots/cover-2.png")
 
 
+def cover_three():
+    img = base()
+    d = ImageDraw.Draw(img)
+    d.text((90, 100), "PROMPTRANGE · DEFENSE", font=f(REG, 32), fill=ACCENT)
+    d.text((90, 280), "别把安全", font=f(BOLD, 126), fill=TEXT)
+    d.text((90, 435), "交给提示词", font=f(BOLD, 126), fill=TEXT)
+    d.text((90, 640), "5 条 AI 应用防御建议", font=f(REG, 46), fill=MUTED)
+    d.rectangle([90, 738, 210, 746], fill=ACCENT)
+    x = 90
+    for tag in ["最小权限", "输入隔离", "输出检测"]:
+        box = d.textbbox((0, 0), tag, font=f(REG, 34))
+        tw = box[2] - box[0]
+        d.rounded_rectangle([x, 1100, x + tw + 40, 1162], radius=31, outline=(45, 80, 90), width=2)
+        d.text((x + 20, 1112), tag, font=f(REG, 34), fill=ACCENT)
+        x += tw + 70
+    d.text((90, 1285), "v0.1 · PromptRange", font=f(REG, 30), fill=(91, 107, 125))
+    img.save("docs/screenshots/cover-3.png")
+
+
 if __name__ == "__main__":
     cover_one()
     cover_two()
+    cover_three()
     print("covers generated")
